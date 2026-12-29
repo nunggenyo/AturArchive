@@ -1,0 +1,41 @@
+<Window x:Class="AturArchive.App.Views.CreateArchiveWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource DialogWindow}" Title="Create archive" Width="480" Height="610" MinHeight="420" MinWidth="420">
+  <Grid Margin="12">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
+      <TextBlock Text="Items to add" FontWeight="SemiBold" Margin="0,0,0,3"/>
+      <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="2" MinHeight="24" MaxHeight="90">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsControl ItemsSource="{Binding Sources}" Margin="4,1">
+          <ItemsControl.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="{Binding}" VerticalAlignment="Center" ToolTip="{Binding}"/><Button Grid.Column="1" Style="{StaticResource IconButton}" Padding="2" MinWidth="20" Command="{Binding DataContext.RemoveSourceCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" ToolTip="Remove"><TextBlock Style="{StaticResource Glyph}" Text="&#xE711;" FontSize="9"/></Button></Grid></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl></ScrollViewer></Border>
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0"><Button Content="Add files…" Command="{Binding AddFilesCommand}" Margin="0,0,8,0"/><Button Content="Add folder…" Command="{Binding AddFolderCommand}"/></StackPanel>
+      <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,10,0"><TextBlock Text="Archive name" FontWeight="SemiBold" Margin="0,0,0,3"/><TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Archive file name"/></StackPanel>
+        <StackPanel Grid.Column="1"><TextBlock Text="Format" FontWeight="SemiBold" Margin="0,0,0,3"/><ComboBox ItemsSource="{Binding Formats}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedFormat}" AutomationProperties.Name="Archive format"/></StackPanel></Grid>
+      <TextBlock Text="{Binding OutputFileName, StringFormat='File: {0}'}" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+      <TextBlock Text="{Binding SingleFileNote}" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" TextTrimming="None" Margin="0,4,0,0" Visibility="{Binding SingleFileNote, Converter={StaticResource NotNullToVis}}"/>
+      <TextBlock Text="Destination folder" FontWeight="SemiBold" Margin="0,8,0,3"/>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox Text="{Binding Destination, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Destination folder"/><Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseCommand}" Margin="8,0,0,0"/></Grid>
+      <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,10,0" Visibility="{Binding HasLevels, Converter={StaticResource BoolToVis}}"><TextBlock Text="Compression level" FontWeight="SemiBold" Margin="0,0,0,3"/><ComboBox ItemsSource="{Binding Levels}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedLevel}" AutomationProperties.Name="Compression level"/></StackPanel>
+        <StackPanel Grid.Column="1" Visibility="{Binding HasMethods, Converter={StaticResource BoolToVis}}"><TextBlock Text="Compression method" FontWeight="SemiBold" Margin="0,0,0,3"/><ComboBox ItemsSource="{Binding Methods}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedMethod}" AutomationProperties.Name="Compression method"/></StackPanel></Grid>
+      <StackPanel Visibility="{Binding SupportsSplit, Converter={StaticResource BoolToVis}}" Margin="0,8,0,0"><TextBlock Text="Split into volumes" FontWeight="SemiBold" Margin="0,0,0,3"/>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="120"/></Grid.ColumnDefinitions><ComboBox ItemsSource="{Binding SplitChoices}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedSplit}"/><TextBox Grid.Column="1" Margin="8,0,0,0" Text="{Binding CustomSplitMb}" Visibility="{Binding IsCustomSplit, Converter={StaticResource BoolToVis}}" ToolTip="Volume size in MB"/></Grid></StackPanel>
+      <StackPanel Visibility="{Binding SupportsPassword, Converter={StaticResource BoolToVis}}" Margin="0,8,0,0">
+        <TextBlock Text="Password (optional)" FontWeight="SemiBold" Margin="0,0,0,3"/>
+        <Grid><PasswordBox x:Name="Pw" PasswordChanged="Pw_Changed" AutomationProperties.Name="Password"/><TextBox x:Name="PwPlain" Visibility="Collapsed" TextChanged="PwPlain_Changed" AutomationProperties.Name="Password (visible)"/></Grid>
+        <Grid Margin="0,4,0,0"><PasswordBox x:Name="Pw2" PasswordChanged="Pw_Changed" AutomationProperties.Name="Confirm password"/><TextBox x:Name="Pw2Plain" Visibility="Collapsed" TextChanged="PwPlain_Changed" AutomationProperties.Name="Confirm password (visible)"/></Grid>
+        <CheckBox x:Name="ShowPw" Content="Show password" Checked="ShowPw_Changed" Unchecked="ShowPw_Changed" Margin="0,6,0,0"/>
+        <CheckBox Content="Encrypt file names too (hides the file list)" IsChecked="{Binding EncryptFileNames}" Visibility="{Binding SupportsNames, Converter={StaticResource BoolToVis}}"/>
+        <TextBlock Text="{Binding EncryptionNote}" Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" TextTrimming="None" Margin="0,2,0,0" Visibility="{Binding EncryptionNote, Converter={StaticResource NotNullToVis}}"/>
+      </StackPanel>
+      <TextBlock Text="{Binding EncryptionNote}" Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" TextTrimming="None" Margin="0,6,0,0" Visibility="{Binding SupportsPassword, Converter={StaticResource InvBoolToVis}}"/>
+      <TextBlock Text="Options" FontWeight="SemiBold" Margin="0,8,0,1"/>
+      <CheckBox Content="Preserve folder structure" IsChecked="{Binding PreserveStructure}" Visibility="{Binding SupportsFlatten, Converter={StaticResource BoolToVis}}"/>
+      <CheckBox Content="Exclude hidden files" IsChecked="{Binding ExcludeHidden}"/>
+      <TextBlock Text="Exclude file types (e.g. tmp, log, bak)" Style="{StaticResource Muted}" Margin="0,4,0,3"/>
+      <TextBox Text="{Binding ExcludedExtensions}" AutomationProperties.Name="Excluded extensions"/>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" TextTrimming="None" Margin="0,6,0,0" Visibility="{Binding Error, Converter={StaticResource NotNullToVis}}"/>
+    </StackPanel></ScrollViewer>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"><Button Content="Create" IsDefault="True" Style="{StaticResource AccentButton}" Click="Ok_Click" Margin="0,0,8,0"/><Button Content="Cancel" IsCancel="True"/></StackPanel>
+  </Grid>
+</Window>

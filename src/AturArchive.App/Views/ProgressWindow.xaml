@@ -1,0 +1,13 @@
+<Window x:Class="AturArchive.App.Views.ProgressWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource DialogWindow}" Title="{Binding Title}" Width="420" SizeToContent="Height" ResizeMode="NoResize" Closing="Window_Closing">
+  <StackPanel Margin="12">
+    <TextBlock Text="{Binding Current}" Margin="0,0,0,3" ToolTip="{Binding Current}"/>
+    <ProgressBar Value="{Binding CurrentPct, Mode=OneWay}" Maximum="100" Height="6" Visibility="{Binding Indeterminate, Converter={StaticResource InvBoolToVis}}"/>
+    <Grid Margin="0,8,0,3"><TextBlock Text="Overall progress" FontWeight="SemiBold"/><TextBlock Text="{Binding OverallText}" HorizontalAlignment="Right" FontWeight="SemiBold"/></Grid>
+    <ProgressBar Value="{Binding Overall, Mode=OneWay}" Maximum="100" Height="10"/>
+    <TextBlock Text="Working… (size unknown)" Style="{StaticResource Muted}" Margin="0,4,0,0" Visibility="{Binding Indeterminate, Converter={StaticResource BoolToVis}}"/>
+    <TextBlock Text="{Binding Files}" Style="{StaticResource Muted}" Margin="0,6,0,0"/>
+    <TextBlock Text="{Binding Processed}" Style="{StaticResource Muted}"/>
+    <Grid Margin="0,6,0,0"><TextBlock><Run Text="Elapsed: " Foreground="{DynamicResource TextMutedBrush}"/><Run Text="{Binding Elapsed, Mode=OneWay}"/></TextBlock><TextBlock HorizontalAlignment="Right"><Run Text="Estimated time left: " Foreground="{DynamicResource TextMutedBrush}"/><Run Text="{Binding Eta, Mode=OneWay}"/></TextBlock></Grid>
+    <Button Content="{Binding CancelLabel}" Command="{Binding CancelCommand}" IsCancel="True" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+  </StackPanel>
+</Window>

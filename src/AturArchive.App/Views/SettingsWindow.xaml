@@ -1,0 +1,60 @@
+<Window x:Class="AturArchive.App.Views.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource DialogWindow}" Title="Settings" Width="560" Height="500" MinWidth="500" MinHeight="380">
+  <Grid Margin="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TabControl Grid.Row="1">
+      <TabItem Header="General"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Default extraction folder" Style="{StaticResource SectionTitle}"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox Text="{Binding S.DefaultExtractionFolder}"/><Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseExtractCommand}" Margin="8,0,0,0"/></Grid>
+        <TextBlock Text="Default archive creation folder" Style="{StaticResource SectionTitle}"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox Text="{Binding S.DefaultCreationFolder}"/><Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseCreateCommand}" Margin="8,0,0,0"/></Grid>
+        <TextBlock Text="Behaviour" Style="{StaticResource SectionTitle}"/>
+        <CheckBox Content="Open the extracted folder automatically" IsChecked="{Binding S.OpenExtractedFolder}"/>
+        <CheckBox Content="Confirm before overwriting files" IsChecked="{Binding S.ConfirmOverwrite}"/>
+        <CheckBox Content="Remember last used folders" IsChecked="{Binding S.RememberLastFolder}"/>
+        <CheckBox Content="Show the preview pane" IsChecked="{Binding S.ShowPreviewPane}"/>
+        <TextBlock Text="Windows integration (explicit, per-user)" Style="{StaticResource SectionTitle}"/>
+        <TextBlock Text="Nothing is changed in Windows unless you press one of these buttons (or choose it in the installer)." Style="{StaticResource Muted}" TextWrapping="Wrap" TextTrimming="None"/>
+        <WrapPanel Margin="0,8,0,0"><Button Content="Add Explorer context menu" Command="{Binding RegisterMenuCommand}" Margin="0,0,6,6"/><Button Content="Remove context menu" Command="{Binding UnregisterMenuCommand}" Margin="0,0,6,6"/><Button Content="Register for 'Open with'" Command="{Binding RegisterAssocCommand}" Margin="0,0,6,6"/><Button Content="Remove file associations" Command="{Binding UnregisterAssocCommand}" Margin="0,0,6,6"/></WrapPanel>
+        <TextBlock Text="{Binding Status}" Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" TextTrimming="None"/>
+      </StackPanel></ScrollViewer></TabItem>
+      <TabItem Header="Appearance"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Theme" Style="{StaticResource SectionTitle}"/>
+        <RadioButton Content="Light" IsChecked="{Binding S.Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Light}" GroupName="t"/><RadioButton Content="Dark" IsChecked="{Binding S.Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Dark}" GroupName="t"/><RadioButton Content="Follow Windows" IsChecked="{Binding S.Theme, Converter={StaticResource EnumEquals}, ConverterParameter=System}" GroupName="t"/>
+        <TextBlock Text="UI scaling" Style="{StaticResource SectionTitle}"/><ComboBox Width="180" HorizontalAlignment="Left" ItemsSource="{Binding Scales}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding S.UiScale}"/>
+        <TextBlock Text="File list density" Style="{StaticResource SectionTitle}"/>
+        <RadioButton Content="Comfortable" IsChecked="{Binding S.Density, Converter={StaticResource EnumEquals}, ConverterParameter=Comfortable}" GroupName="d"/><RadioButton Content="Compact" IsChecked="{Binding S.Density, Converter={StaticResource EnumEquals}, ConverterParameter=Compact}" GroupName="d"/>
+      </StackPanel></ScrollViewer></TabItem>
+      <TabItem Header="Extraction"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Default overwrite behaviour" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding Overwrites}" SelectedItem="{Binding S.DefaultOverwrite}"/>
+        <CheckBox Content="Preserve folder structure" IsChecked="{Binding S.PreserveFolderStructure}" Margin="0,12,0,0"/>
+        <TextBlock Text="Safety limits (protection against archive bombs)" Style="{StaticResource SectionTitle}"/>
+        <TextBlock Text="Maximum extraction size (MB)" Style="{StaticResource Muted}"/><TextBox Width="180" HorizontalAlignment="Left" Text="{Binding S.MaxExtractionSizeMb}"/>
+        <TextBlock Text="Maximum file count" Style="{StaticResource Muted}" Margin="0,6,0,0"/><TextBox Width="180" HorizontalAlignment="Left" Text="{Binding S.MaxFileCount}"/>
+        <TextBlock Text="Symbolic links" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding SymlinkPolicies}" SelectedItem="{Binding S.SymlinkHandling}"/>
+        <TextBlock Text="Skip: links are ignored. Reject: archives containing links are refused. Links are never created." Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" TextTrimming="None" Margin="0,4,0,0"/>
+      </StackPanel></ScrollViewer></TabItem>
+      <TabItem Header="Compression"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Default format" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding CreatableFormats}" SelectedItem="{Binding S.DefaultFormat}"/>
+        <TextBlock Text="Default compression level" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding LevelList}" SelectedItem="{Binding S.DefaultLevel}"/>
+        <TextBlock Text="Default compression method" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding MethodList}" SelectedItem="{Binding S.DefaultMethod}"/>
+        <TextBlock Text="Default split size (MB, 0 = off)" Style="{StaticResource SectionTitle}"/><TextBox Width="180" HorizontalAlignment="Left" Text="{Binding S.DefaultSplitSizeMb}"/>
+      </StackPanel></ScrollViewer></TabItem>
+      <TabItem Header="Performance"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Thread count (0 = automatic)" Style="{StaticResource SectionTitle}"/><TextBox Width="180" HorizontalAlignment="Left" Text="{Binding S.ThreadCount}"/>
+        <TextBlock Text="Buffer size (KB)" Style="{StaticResource SectionTitle}"/><TextBox Width="180" HorizontalAlignment="Left" Text="{Binding S.BufferSizeKb}"/>
+        <CheckBox Content="Background processing (keep the window responsive during long operations)" IsChecked="{Binding S.BackgroundProcessing}" Margin="0,8,0,0"/>
+      </StackPanel></ScrollViewer></TabItem>
+      <TabItem Header="Advanced"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,6">
+        <TextBlock Text="Archive engine" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding Engines}" SelectedItem="{Binding S.Engine}"/>
+        <TextBlock Text="{Binding EngineStatus}" Style="{StaticResource Muted}" TextWrapping="Wrap" TextTrimming="None" Margin="0,6,0,0"/>
+        <TextBlock Text="7-Zip executable (optional override)" Style="{StaticResource Muted}" Margin="0,6,0,3"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox Text="{Binding S.SevenZipPath}"/><Button Grid.Column="1" Content="Browse…" Command="{Binding Browse7zCommand}" Margin="8,0,0,0"/></Grid>
+        <TextBlock Text="Logging level" Style="{StaticResource SectionTitle}"/><ComboBox Width="260" HorizontalAlignment="Left" ItemsSource="{Binding LogLevels}" SelectedItem="{Binding S.LogLevel}"/>
+        <TextBlock Text="Passwords and file contents are never written to the log." Style="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0"/>
+        <WrapPanel Margin="0,8,0,0"><Button Content="Open log folder" Command="{Binding OpenLogsCommand}" Margin="0,0,6,6"/><Button Content="Clear recent archives" Command="{Binding ClearRecentCommand}" Margin="0,0,6,6"/><Button Content="Reset settings…" Command="{Binding ResetCommand}" Margin="0,0,6,6"/></WrapPanel>
+        <TextBlock Text="{Binding SettingsFile, StringFormat='Settings file: {0}'}" Style="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" TextTrimming="None"/>
+      </StackPanel></ScrollViewer></TabItem>
+    </TabControl>
+    <Grid Grid.Row="2" Margin="0,8,0,0">
+      <ItemsControl ItemsSource="{Binding Errors}" Margin="0,0,170,0"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="{DynamicResource DangerBrush}" TextTrimming="None" TextWrapping="Wrap"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom"><Button Content="Save" Style="{StaticResource AccentButton}" Command="{Binding SaveCommand}" IsDefault="True" Margin="0,0,8,0"/><Button Content="Cancel" IsCancel="True"/></StackPanel>
+    </Grid>
+  </Grid>
+</Window>

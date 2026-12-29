@@ -1,0 +1,41 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+*.binlog
+
+# IDE and user files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# Test and coverage results
+[Tt]est[Rr]esults/
+*.trx
+coverage*.xml
+*.coverage
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Optional 7-Zip binaries (see README)
+/tools/
+
+# Claude Code personal settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Backups left by an interrupted archive edit
+*.atur-backup
+
+# Windows
+Thumbs.db
+[Dd]esktop.ini
+
+# Do not ignore archive extensions such as *.zip or *.7z:
+# src/AturArchive.Tests/TestArchives/ needs its sample archives in git.
